@@ -9,7 +9,7 @@ export default function HomeScreen() {
   const { theme } = useTheme();
 
   return (
-    <ScreenContainer>
+    <ScreenContainer scrollable>
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Feather name="map-pin" size={16} color={theme.colors.textSecondary} />
@@ -46,7 +46,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 20,
     marginTop: 20,
   },
   headerLeft: {
@@ -72,7 +71,6 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   heroContainer: {
-    paddingHorizontal: 20,
     marginTop: 32,
   },
   heroTitle: {

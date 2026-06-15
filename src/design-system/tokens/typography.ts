@@ -13,11 +13,11 @@ import { Platform, type TextStyle } from 'react-native';
 
 /**
  * System font family resolved per platform.
- * iOS: system-ui (San Francisco), Android: Roboto.
+ * iOS: system-ui (San Francisco), Android: sans-serif.
  */
 const systemFont: string = Platform.select({
   ios: 'System',
-  android: 'Roboto',
+  android: 'sans-serif',
   default: 'System',
 });
 

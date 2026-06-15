@@ -1,22 +1,26 @@
-import { View, StyleSheet } from 'react-native';
-import { GlassCard } from '@/shared/components/GlassCard';
 import { Button } from '@/shared/components/Button';
-import { LocationSelector } from './LocationSelector';
+import { GlassCard } from '@/shared/components/GlassCard';
+import { StyleSheet, View } from 'react-native';
 import { DatePickerRow } from './DatePickerRow';
-import { PassengerClassRow } from './PassengerClassRow';
 import { FareTypeSelector } from './FareTypeSelector';
+import { LocationSelector } from './LocationSelector';
+import { PassengerClassRow } from './PassengerClassRow';
+
+import { useRouter } from 'expo-router';
 
 export function BookingWidget() {
+  const router = useRouter();
+  
   return (
     <View style={styles.container}>
-      <GlassCard intensity={80} style={styles.card}>
+      <GlassCard intensity={80} style={styles.card} borderRadius={32}>
         <LocationSelector />
-        
+
         <View style={styles.detailsContainer}>
           <DatePickerRow />
           <PassengerClassRow />
           <FareTypeSelector />
-          <Button label="Search Bus" onPress={() => {}} />
+          <Button label="Search Bus" onPress={() => router.push('/(booking)/seat-selection')} />
         </View>
       </GlassCard>
     </View>
@@ -25,7 +29,6 @@ export function BookingWidget() {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: 20,
     marginTop: 24,
   },
   card: {

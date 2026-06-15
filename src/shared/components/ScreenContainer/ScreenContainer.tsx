@@ -29,7 +29,7 @@ export function ScreenContainer({
     >
       {header}
       <Container
-        style={scrollable ? theme.layout.fill : undefined}
+        style={theme.layout.fill}
         contentContainerStyle={scrollable ? contentStyle : undefined}
         bounces={scrollable}
         showsVerticalScrollIndicator={false}

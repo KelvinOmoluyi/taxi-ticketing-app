@@ -7,15 +7,15 @@ export function LocationSelector() {
   const { theme } = useTheme();
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.surfaceElevated }]}>
+    <View style={[styles.container, { backgroundColor: 'rgba(0, 0, 0, 0.15)' }]}>
       <View style={styles.locationBox}>
         <View style={styles.imageContainer}>
           <Image
-            source="https://images.unsplash.com/photo-1542640244-7e672d6cb466?w=200&h=200&fit=crop"
+            source="https://images.unsplash.com/photo-1513635269975-59693e0cd1ce?w=200&h=200&fit=crop"
             style={styles.cityImage}
             contentFit="cover"
           />
-          <View style={[styles.markerBadge, { backgroundColor: theme.colors.background }]}>
+          <View style={[styles.markerBadge, { backgroundColor: theme.colors.surfaceElevated }]}>
             <Feather name="map-pin" size={12} color={theme.colors.success} />
           </View>
         </View>
@@ -34,12 +34,12 @@ export function LocationSelector() {
             style={styles.cityImage}
             contentFit="cover"
           />
-          <View style={[styles.markerBadge, { backgroundColor: theme.colors.background }]}>
+          <View style={[styles.markerBadge, { backgroundColor: theme.colors.surfaceElevated }]}>
             <Feather name="map-pin" size={12} color={theme.colors.primary} />
           </View>
         </View>
         <Text style={[styles.label, { color: theme.colors.textSecondary }]}>To</Text>
-        <Text style={[styles.cityName, { color: theme.colors.textPrimary }]}>khulna city KBS</Text>
+        <Text style={[styles.cityName, { color: theme.colors.textPrimary }]}>Khulna City KBS</Text>
       </View>
     </View>
   );
@@ -63,30 +63,35 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   cityImage: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    opacity: 0.8,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    opacity: 0.9,
   },
   markerBadge: {
     position: 'absolute',
-    bottom: -4,
-    right: -4,
-    width: 24,
-    height: 24,
-    borderRadius: 12,
+    bottom: 0,
+    right: 0,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
+    boxShadow: '0px 2px 4px rgba(0, 0, 0, 0.25)',
   },
   label: {
-    fontSize: 12,
+    fontSize: 13,
     marginBottom: 4,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
   },
   cityName: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'center',
   },
   swapButton: {
     padding: 12,
+    marginTop: -40, // Move it up slightly to align between images
   },
 });

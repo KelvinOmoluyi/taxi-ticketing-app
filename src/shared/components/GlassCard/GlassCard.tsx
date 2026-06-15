@@ -1,6 +1,5 @@
-import React from 'react';
-import { StyleSheet, View } from 'react-native';
 import { BlurView } from 'expo-blur';
+import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/design-system/theme';
 import type { GlassCardProps } from './GlassCard.types';
@@ -16,11 +15,11 @@ export function GlassCard({
 
   const activeTint = tint === 'default' ? mode : tint;
   const radius = borderRadius ?? theme.radii.lg;
-  
-  const backgroundColor = activeTint === 'dark' 
-    ? 'rgba(0, 0, 0, 0.3)' 
+
+  const backgroundColor = activeTint === 'dark'
+    ? 'rgba(0, 0, 0, 0.3)'
     : 'rgba(255, 255, 255, 0.4)';
-    
+
   const borderColor = activeTint === 'dark'
     ? 'rgba(255, 255, 255, 0.1)'
     : 'rgba(255, 255, 255, 0.4)';

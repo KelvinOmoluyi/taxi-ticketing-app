@@ -40,6 +40,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   content: {
-    flex: 1,
+    // flex: 1 removed to allow content to dictate height when not constrained
   },
 });

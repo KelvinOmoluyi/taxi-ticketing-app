@@ -9,7 +9,7 @@ export function DatePickerRow() {
     <View style={styles.container}>
       <View style={styles.dateBlock}>
         <Text style={[styles.label, { color: theme.colors.textSecondary }]}>Departure</Text>
-        <Pressable style={[styles.datePill, { backgroundColor: theme.colors.surfaceElevated }]}>
+        <Pressable style={[styles.datePill, { backgroundColor: 'rgba(255, 255, 255, 0.03)', borderColor: theme.colors.borderSubtle }]}>
           <Feather name="calendar" size={16} color={theme.colors.success} />
           <Text style={[styles.dateText, { color: theme.colors.textPrimary }]}>02 October 24</Text>
         </Pressable>
@@ -17,7 +17,7 @@ export function DatePickerRow() {
 
       <View style={styles.dateBlock}>
         <Text style={[styles.label, { color: theme.colors.textSecondary }]}>Return</Text>
-        <Pressable style={[styles.datePill, { backgroundColor: theme.colors.surfaceElevated }]}>
+        <Pressable style={[styles.datePill, { backgroundColor: 'rgba(255, 255, 255, 0.03)', borderColor: theme.colors.borderSubtle }]}>
           <Feather name="calendar" size={16} color={theme.colors.success} />
           <Text style={[styles.dateText, { color: theme.colors.textPrimary }]}>02 October 24</Text>
         </Pressable>
@@ -47,6 +47,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderRadius: 16,
+    borderWidth: 1,
     gap: 8,
   },
   dateText: {

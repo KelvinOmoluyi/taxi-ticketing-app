@@ -18,8 +18,8 @@ export function GlassCard({
   const radius = borderRadius ?? theme.radii.lg;
   
   const backgroundColor = activeTint === 'dark' 
-    ? 'rgba(0, 0, 0, 0.3)' 
-    : 'rgba(255, 255, 255, 0.4)';
+    ? 'rgba(0, 0, 0, 0.15)' 
+    : 'rgba(255, 255, 255, 0.3)';
     
   const borderColor = activeTint === 'dark'
     ? 'rgba(255, 255, 255, 0.1)'
@@ -55,6 +55,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   content: {
-    flex: 1,
+    // flex: 1 removed to allow content to dictate height when not constrained
   },
 });
