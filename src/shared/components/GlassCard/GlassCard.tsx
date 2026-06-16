@@ -29,6 +29,7 @@ export function GlassCard({
       <BlurView
         intensity={intensity}
         tint={activeTint}
+        experimentalBlurMethod="dimezisBlurView"
         style={StyleSheet.absoluteFill}
       />
       <View

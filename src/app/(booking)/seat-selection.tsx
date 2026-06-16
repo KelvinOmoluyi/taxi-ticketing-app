@@ -12,6 +12,8 @@ import {
   SeatSelectionFooter,
 } from '@/features/seat-selection/components';
 import { useSeatSelection } from '@/features/seat-selection/hooks/useSeatSelection';
+import { useAppDispatch } from '@/shared/stores/hooks';
+import { setBookingSeats } from '@/features/booking/stores/bookingSlice';
 import type { BusLayout, SeatModel, SeatStatus, SeatType } from '@/features/seat-selection/types';
 
 // Mock generator for a 50-seater BRT (2x2 layout with aisle)
@@ -89,11 +91,11 @@ export default function SeatSelectionScreen() {
   const layout = useMemo(() => generateBRTLayout(), []);
   
   const { selectedSeats, toggleSeat, totalFare } = useSeatSelection(4);
+  const dispatch = useAppDispatch();
 
   const handleContinue = () => {
-    // Navigate to payment or passenger details
-    // router.push('/(booking)/passenger-details');
-    console.log('Continuing with seats:', selectedSeats);
+    dispatch(setBookingSeats({ seats: selectedSeats, totalFare }));
+    router.push('/(booking)/passenger-details');
   };
 
   const header = (

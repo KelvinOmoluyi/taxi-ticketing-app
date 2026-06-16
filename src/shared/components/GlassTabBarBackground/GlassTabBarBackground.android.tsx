@@ -19,6 +19,7 @@ export function GlassTabBarBackground() {
       <BlurView
         intensity={60}
         tint={mode}
+        experimentalBlurMethod="dimezisBlurView"
         style={StyleSheet.absoluteFill}
       />
       <View

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { StyleSheet, Pressable, View } from 'react-native';
+import { StyleSheet, Pressable, View, Platform } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -70,6 +70,39 @@ export function Seat({ seat, isSelected, onPress }: SeatProps) {
     };
   });
 
+  const glassOpacityStyle = useAnimatedStyle(() => {
+    return {
+      opacity: progress.value,
+    };
+  });
+
+  const renderGlass = () => {
+    if (Platform.OS === 'ios') {
+      const { GlassView } = require('expo-glass-effect');
+      return (
+        <GlassView intensity={100} tint="dark" style={StyleSheet.absoluteFill}>
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(46, 204, 113, 0.4)' }]} />
+        </GlassView>
+      );
+    }
+    
+    const { BlurView } = require('expo-blur');
+    return (
+      <View style={StyleSheet.absoluteFill}>
+        <BlurView intensity={80} tint="dark" experimentalBlurMethod="dimezisBlurView" style={StyleSheet.absoluteFill} />
+        <View style={[
+          StyleSheet.absoluteFill, 
+          { 
+            backgroundColor: 'rgba(46, 204, 113, 0.3)',
+            borderColor: 'rgba(255, 255, 255, 0.4)',
+            borderWidth: 1,
+            borderRadius: 8,
+          }
+        ]} />
+      </View>
+    );
+  };
+
   return (
     <Animated.View style={[styles.container, pressStyle]}>
       <Pressable
@@ -80,7 +113,12 @@ export function Seat({ seat, isSelected, onPress }: SeatProps) {
         style={styles.pressable}
       >
         <Animated.View style={[styles.seatBody, animatedColorStyle, isBooked && styles.bookedBody]}>
-          <View style={[styles.headrest, { backgroundColor: isBooked ? theme.colors.borderSubtle : theme.colors.background, opacity: isBooked ? 0.3 : 0.6 }]} />
+          {/* Glass Overlay fading in on top of the seat */}
+          <Animated.View style={[StyleSheet.absoluteFill, styles.glassWrapper, glassOpacityStyle]}>
+            {renderGlass()}
+          </Animated.View>
+          
+          <View style={[styles.headrest, { backgroundColor: isBooked ? theme.colors.borderSubtle : theme.colors.background, opacity: isBooked ? 0.3 : 0.8, zIndex: 10 }]} />
         </Animated.View>
       </Pressable>
     </Animated.View>
@@ -114,6 +152,10 @@ const styles = StyleSheet.create({
     width: 20,
     height: 6,
     borderRadius: 3,
+  },
+  glassWrapper: {
+    borderRadius: 8,
+    overflow: 'hidden',
   },
   bookedBody: {
     opacity: 0.5,

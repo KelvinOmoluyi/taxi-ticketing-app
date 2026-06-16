@@ -27,7 +27,8 @@ export const authService = {
 
   async mockVerifyOTP(phone: string, otp: string): Promise<User> {
     await delay(1500);
-    if (otp !== '123456') throw new Error('Invalid OTP');
+    // TEMPORARILY DISABLED FOR SCREEN RECORDING
+    // if (otp !== '123456') throw new Error('Invalid OTP');
     return mockUser;
   },
 

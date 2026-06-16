@@ -1,7 +1,6 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';
+import { StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/design-system/theme';
 import { Button } from '@/shared/components/Button';
@@ -16,7 +15,7 @@ interface SeatSelectionFooterProps {
 export function SeatSelectionFooter({ selectedSeats, totalFare, onContinue }: SeatSelectionFooterProps) {
   const { theme, isDark } = useTheme();
   const insets = useSafeAreaInsets();
-  
+
   const count = selectedSeats.length;
   const hasSelection = count > 0;
 
@@ -25,7 +24,14 @@ export function SeatSelectionFooter({ selectedSeats, totalFare, onContinue }: Se
       <BlurView
         intensity={80}
         tint={isDark ? 'dark' : 'light'}
+        experimentalBlurMethod="dimezisBlurView"
         style={StyleSheet.absoluteFill}
+      />
+      <View 
+        style={[
+          StyleSheet.absoluteFill, 
+          { backgroundColor: isDark ? 'rgba(0,0,0,0.65)' : 'rgba(255,255,255,0.65)' }
+        ]} 
       />
       {/* Top border line */}
       <View style={[styles.borderTop, { backgroundColor: theme.colors.border }]} />
