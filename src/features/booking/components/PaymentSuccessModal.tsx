@@ -37,10 +37,10 @@ export function PaymentSuccessModal({ visible, onClose }: PaymentSuccessModalPro
         />
         
         <Animated.View 
-          entering={SlideInDown.springify().damping(15)} 
+          entering={SlideInDown.springify().damping(24).stiffness(100)} 
           style={[
             styles.content,
-            { backgroundColor: theme.colors.surfaceElevated, borderRadius: theme.radii.2xl }
+            { backgroundColor: theme.colors.surfaceElevated, borderRadius: theme.radii['2xl'] }
           ]}
         >
           <Animated.View entering={ZoomIn.delay(300).springify()} style={styles.iconContainer}>

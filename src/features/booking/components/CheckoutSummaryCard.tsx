@@ -1,24 +1,32 @@
 import React from 'react';
-import { View, StyleSheet, Text } from 'react-native';
+import { View, StyleSheet, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useTheme } from '@/design-system/theme';
 import { GlassCard } from '@/shared/components/GlassCard';
 import { Divider } from '@/shared/components/Divider';
 import type { SeatModel } from '../../seat-selection/types';
-import type { PassengerDetails } from '../stores/bookingSlice';
+import type { User } from '@/features/auth/types/auth.types';
 
 interface CheckoutSummaryCardProps {
   seats: SeatModel[];
   totalFare: number;
-  passenger: PassengerDetails;
+  discountAmount: number;
+  user: User | null;
+  onEditPassenger: () => void;
 }
 
-export function CheckoutSummaryCard({ seats, totalFare, passenger }: CheckoutSummaryCardProps) {
+export function CheckoutSummaryCard({
+  seats,
+  totalFare,
+  discountAmount,
+  user,
+  onEditPassenger,
+}: CheckoutSummaryCardProps) {
   const { theme } = useTheme();
 
-  const taxes = totalFare * 0.05; // 5% tax for example
-  const finalTotal = totalFare + taxes;
+  const taxes = totalFare * 0.05; // 5% service fee
+  const finalTotal = Math.max(0, totalFare + taxes - discountAmount);
   const seatIds = seats.map(s => s.id.replace('seat-', '')).join(', ');
 
   return (
@@ -56,19 +64,35 @@ export function CheckoutSummaryCard({ seats, totalFare, passenger }: CheckoutSum
       <Divider style={styles.divider} />
 
       <View style={styles.section}>
-        <Text style={[styles.sectionTitle, { color: theme.colors.textSecondary, fontFamily: theme.typography.labelLarge.fontFamily }]}>
-          PRIMARY PASSENGER
-        </Text>
-        <Text style={[styles.value, { color: theme.colors.textPrimary, fontFamily: theme.typography.bodyLarge.fontFamily }]}>
-          {passenger.fullName}
-        </Text>
-        <Text style={[styles.subValue, { color: theme.colors.textSecondary, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
-          {passenger.email} | {passenger.phone}
-        </Text>
-        {passenger.nin && (
-          <Text style={[styles.subValue, { color: theme.colors.textSecondary, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
-            NIN Linked: {passenger.nin}
+        <View style={styles.headerRow}>
+          <Text style={[styles.sectionTitle, { color: theme.colors.textSecondary, fontFamily: theme.typography.labelLarge.fontFamily }]}>
+            PRIMARY PASSENGER
           </Text>
+          <Pressable onPress={onEditPassenger} style={styles.editBtn}>
+            <Text style={[styles.editBtnText, { color: theme.colors.accent, fontFamily: theme.typography.labelMedium.fontFamily }]}>
+              Edit
+            </Text>
+          </Pressable>
+        </View>
+        {user ? (
+          <>
+            <Text style={[styles.value, { color: theme.colors.textPrimary, fontFamily: theme.typography.bodyLarge.fontFamily }]}>
+              {user.fullName}
+            </Text>
+            <Text style={[styles.subValue, { color: theme.colors.textSecondary, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
+              {user.email} | {user.phone}
+            </Text>
+            {user.nin && (
+              <View style={styles.rowInline}>
+                <Ionicons name="shield-checkmark" size={16} color={theme.colors.success} />
+                <Text style={[styles.subValue, { color: theme.colors.success, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
+                  NIN Linked: {user.nin.substring(0, 4)}*******
+                </Text>
+              </View>
+            )}
+          </>
+        ) : (
+          <Text style={{ color: theme.colors.error }}>No user profile found.</Text>
         )}
       </View>
 
@@ -88,12 +112,22 @@ export function CheckoutSummaryCard({ seats, totalFare, passenger }: CheckoutSum
         </View>
         <View style={styles.priceRow}>
           <Text style={[styles.priceLabel, { color: theme.colors.textSecondary, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
-            Taxes & Fees (5%)
+            Service Fee (5%)
           </Text>
           <Text style={[styles.priceValue, { color: theme.colors.textPrimary, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
             ₦{taxes.toLocaleString()}
           </Text>
         </View>
+        {discountAmount > 0 && (
+          <View style={styles.priceRow}>
+            <Text style={[styles.priceLabel, { color: theme.colors.success, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
+              Discount
+            </Text>
+            <Text style={[styles.priceValue, { color: theme.colors.success, fontFamily: theme.typography.bodyMedium.fontFamily }]}>
+              -₦{discountAmount.toLocaleString()}
+            </Text>
+          </View>
+        )}
         
         <View style={[styles.totalRow, { borderTopColor: theme.colors.border }]}>
           <Text style={[styles.totalLabel, { color: theme.colors.textPrimary, fontFamily: theme.typography.titleMedium.fontFamily }]}>
@@ -121,10 +155,29 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     marginBottom: 4,
   },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  editBtn: {
+    paddingVertical: 2,
+    paddingHorizontal: 8,
+  },
+  editBtnText: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+  },
+  rowInline: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginTop: 2,
   },
   value: {
     fontSize: 16,

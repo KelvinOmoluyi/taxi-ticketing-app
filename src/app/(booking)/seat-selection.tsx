@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, StyleSheet, Text } from 'react-native';
 import { useRouter } from 'expo-router';
 import Feather from '@expo/vector-icons/Feather';
@@ -12,9 +12,10 @@ import {
   SeatSelectionFooter,
 } from '@/features/seat-selection/components';
 import { useSeatSelection } from '@/features/seat-selection/hooks/useSeatSelection';
-import { useAppDispatch } from '@/shared/stores/hooks';
+import { useAppDispatch, useAppSelector } from '@/shared/stores/hooks';
 import { setBookingSeats } from '@/features/booking/stores/bookingSlice';
 import type { BusLayout, SeatModel, SeatStatus, SeatType } from '@/features/seat-selection/types';
+import { KycGateSheet } from '@/features/booking/components/KycGateSheet';
 
 // Mock generator for a 50-seater BRT (2x2 layout with aisle)
 function generateBRTLayout(): BusLayout {
@@ -92,10 +93,18 @@ export default function SeatSelectionScreen() {
   
   const { selectedSeats, toggleSeat, totalFare } = useSeatSelection(4);
   const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.auth.user);
+  const [showKycGate, setShowKycGate] = useState(false);
 
   const handleContinue = () => {
     dispatch(setBookingSeats({ seats: selectedSeats, totalFare }));
-    router.push('/(booking)/passenger-details');
+    
+    // KYC Gate Logic
+    if (user && (!user.nin || !user.nextOfKinPhone)) {
+      setShowKycGate(true);
+    } else {
+      router.push('/(booking)/checkout');
+    }
   };
 
   const header = (
@@ -114,21 +123,28 @@ export default function SeatSelectionScreen() {
   );
 
   return (
-    <ScreenContainer padded={false} header={header}>
-      <View style={styles.container}>
-        <SeatLegend />
-        <SeatMap 
-          layout={layout} 
-          selectedSeats={selectedSeats} 
-          onToggleSeat={toggleSeat} 
-        />
-        <SeatSelectionFooter 
-          selectedSeats={selectedSeats} 
-          totalFare={totalFare} 
-          onContinue={handleContinue} 
-        />
-      </View>
-    </ScreenContainer>
+    <>
+      <ScreenContainer padded={false} header={header}>
+        <View style={styles.container}>
+          <SeatLegend />
+          <SeatMap 
+            layout={layout} 
+            selectedSeats={selectedSeats} 
+            onToggleSeat={toggleSeat} 
+          />
+          <SeatSelectionFooter 
+            selectedSeats={selectedSeats} 
+            totalFare={totalFare} 
+            onContinue={handleContinue} 
+          />
+        </View>
+      </ScreenContainer>
+      <KycGateSheet 
+        visible={showKycGate} 
+        onClose={() => setShowKycGate(false)} 
+        user={user} 
+      />
+    </>
   );
 }
 
