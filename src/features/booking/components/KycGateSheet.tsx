@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Text, Modal, Pressable } from 'react-native';
+import { View, StyleSheet, Text, Pressable } from 'react-native';
 import { BlurView } from 'expo-blur';
 import Animated, { SlideInDown } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
@@ -30,8 +30,10 @@ export function KycGateSheet({ visible, onClose, user }: KycGateSheetProps) {
   const missingNin = !user?.nin;
   const missingNextOfKin = !user?.nextOfKinPhone;
 
+  if (!visible) return null;
+
   return (
-    <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
+    <View style={StyleSheet.absoluteFill} zIndex={9999} elevation={9999}>
       <View style={styles.container}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose}>
           <BlurView 
@@ -43,7 +45,7 @@ export function KycGateSheet({ visible, onClose, user }: KycGateSheetProps) {
         </Pressable>
         
         <Animated.View 
-          entering={SlideInDown.springify().damping(24).stiffness(100)} 
+          entering={SlideInDown.duration(300)} 
           style={[
             styles.content,
             { 
@@ -102,7 +104,7 @@ export function KycGateSheet({ visible, onClose, user }: KycGateSheetProps) {
           </Pressable>
         </Animated.View>
       </View>
-    </Modal>
+    </View>
   );
 }
 
@@ -112,7 +114,10 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   content: {
-    width: '100%',
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
     padding: 24,
     alignItems: 'center',
     boxShadow: '0px -8px 24px rgba(0, 0, 0, 0.1)',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Text, Modal, Pressable } from 'react-native';
+import { View, StyleSheet, Text, Pressable } from 'react-native';
 import { BlurView } from 'expo-blur';
 import Animated, { FadeIn, SlideInDown, ZoomIn } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,8 +26,18 @@ export function PaymentSuccessModal({ visible, onClose }: PaymentSuccessModalPro
     router.replace('/(tabs)');
   };
 
+  const handleViewTicket = () => {
+    onClose();
+    dispatch(clearBooking());
+    // In a real app we'd get the newly created booking ID from the API response
+    // For now, we route to the first mock trip 'trip-1'
+    router.replace('/(booking)/ticket/trip-1');
+  };
+
+  if (!visible) return null;
+
   return (
-    <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
+    <View style={StyleSheet.absoluteFill} zIndex={9999} elevation={9999}>
       <View style={styles.container}>
         <BlurView 
           intensity={60} 
@@ -37,7 +47,7 @@ export function PaymentSuccessModal({ visible, onClose }: PaymentSuccessModalPro
         />
         
         <Animated.View 
-          entering={SlideInDown.springify().damping(24).stiffness(100)} 
+          entering={SlideInDown.duration(300)} 
           style={[
             styles.content,
             { backgroundColor: theme.colors.surfaceElevated, borderRadius: theme.radii['2xl'] }
@@ -58,7 +68,7 @@ export function PaymentSuccessModal({ visible, onClose }: PaymentSuccessModalPro
 
           <Button 
             label="View Ticket" 
-            onPress={handleDone} // In the future, navigate to ticket screen
+            onPress={handleViewTicket} 
             style={styles.button}
           />
           <Pressable onPress={handleDone} style={styles.secondaryButton}>
@@ -68,7 +78,7 @@ export function PaymentSuccessModal({ visible, onClose }: PaymentSuccessModalPro
           </Pressable>
         </Animated.View>
       </View>
-    </Modal>
+    </View>
   );
 }
 

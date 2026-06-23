@@ -1,21 +1,20 @@
-import React, { useMemo, useState } from 'react';
-import { View, StyleSheet, Text } from 'react-native';
 import { useRouter } from 'expo-router';
-import Feather from '@expo/vector-icons/Feather';
+import { useMemo, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '@/design-system/theme';
-import { ScreenContainer } from '@/shared/components/ScreenContainer';
-import { IconButton } from '@/shared/components/IconButton';
+import { KycGateSheet } from '@/features/booking/components/KycGateSheet';
+import { setBookingSeats } from '@/features/booking/stores/bookingSlice';
 import {
-  SeatMap,
   SeatLegend,
+  SeatMap,
   SeatSelectionFooter,
 } from '@/features/seat-selection/components';
 import { useSeatSelection } from '@/features/seat-selection/hooks/useSeatSelection';
+import type { BusLayout, SeatModel } from '@/features/seat-selection/types';
+import { IconButton } from '@/shared/components/IconButton';
+import { ScreenContainer } from '@/shared/components/ScreenContainer';
 import { useAppDispatch, useAppSelector } from '@/shared/stores/hooks';
-import { setBookingSeats } from '@/features/booking/stores/bookingSlice';
-import type { BusLayout, SeatModel, SeatStatus, SeatType } from '@/features/seat-selection/types';
-import { KycGateSheet } from '@/features/booking/components/KycGateSheet';
 
 // Mock generator for a 50-seater BRT (2x2 layout with aisle)
 function generateBRTLayout(): BusLayout {
@@ -87,10 +86,10 @@ function generateBRTLayout(): BusLayout {
 export default function SeatSelectionScreen() {
   const { theme } = useTheme();
   const router = useRouter();
-  
+
   // Note: normally this would come from an API query
   const layout = useMemo(() => generateBRTLayout(), []);
-  
+
   const { selectedSeats, toggleSeat, totalFare } = useSeatSelection(4);
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.auth.user);
@@ -98,7 +97,7 @@ export default function SeatSelectionScreen() {
 
   const handleContinue = () => {
     dispatch(setBookingSeats({ seats: selectedSeats, totalFare }));
-    
+
     // KYC Gate Logic
     if (user && (!user.nin || !user.nextOfKinPhone)) {
       setShowKycGate(true);
@@ -109,10 +108,10 @@ export default function SeatSelectionScreen() {
 
   const header = (
     <View style={styles.header}>
-      <IconButton 
-        icon="chevron-down" 
-        onPress={() => router.back()} 
-        variant="ghost" 
+      <IconButton
+        icon="chevron-back"
+        onPress={() => router.back()}
+        variant="ghost"
       />
       <View style={styles.headerTitles}>
         <Text style={[styles.title, { color: theme.colors.textPrimary }]}>Select Seats</Text>
@@ -127,22 +126,22 @@ export default function SeatSelectionScreen() {
       <ScreenContainer padded={false} header={header}>
         <View style={styles.container}>
           <SeatLegend />
-          <SeatMap 
-            layout={layout} 
-            selectedSeats={selectedSeats} 
-            onToggleSeat={toggleSeat} 
+          <SeatMap
+            layout={layout}
+            selectedSeats={selectedSeats}
+            onToggleSeat={toggleSeat}
           />
-          <SeatSelectionFooter 
-            selectedSeats={selectedSeats} 
-            totalFare={totalFare} 
-            onContinue={handleContinue} 
+          <SeatSelectionFooter
+            selectedSeats={selectedSeats}
+            totalFare={totalFare}
+            onContinue={handleContinue}
           />
         </View>
       </ScreenContainer>
-      <KycGateSheet 
-        visible={showKycGate} 
-        onClose={() => setShowKycGate(false)} 
-        user={user} 
+      <KycGateSheet
+        visible={showKycGate}
+        onClose={() => setShowKycGate(false)}
+        user={user}
       />
     </>
   );
