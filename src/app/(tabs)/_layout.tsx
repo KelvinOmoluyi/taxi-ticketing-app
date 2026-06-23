@@ -1,35 +1,18 @@
 import { Tabs } from 'expo-router';
-import { BlurView } from 'expo-blur';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform } from 'react-native';
 
 import { useTheme } from '@/design-system/theme';
 import Feather from '@expo/vector-icons/Feather';
+import { TabBar } from '@/shared/components/TabBar';
 
 export default function TabsLayout() {
-  const { theme, isDark } = useTheme();
+  const { theme } = useTheme();
 
   return (
     <Tabs
+      tabBar={props => <TabBar {...props} />}
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: theme.colors.accent,
-        tabBarInactiveTintColor: theme.colors.textSecondary,
-        tabBarStyle: {
-          position: 'absolute',
-          borderTopWidth: 0,
-          elevation: 0,
-          backgroundColor: Platform.OS === 'android' ? theme.colors.surfaceElevated : 'transparent',
-          height: 80,
-          paddingBottom: 20,
-        },
-        tabBarBackground: () =>
-          Platform.OS === 'ios' ? (
-            <BlurView
-              tint={isDark ? 'dark' : 'light'}
-              intensity={80}
-              style={StyleSheet.absoluteFill}
-            />
-          ) : null,
       }}
     >
       <Tabs.Screen
